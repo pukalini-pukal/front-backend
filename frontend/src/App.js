@@ -21,7 +21,7 @@ function App() {
 
   const loadEmployees = async () =>{
     try {
-      const response = await getAllEmployees():
+      const response = await getAllEmployees();
       setEmployees(response.data);
     }
 
@@ -36,16 +36,72 @@ function App() {
     loadEmployees();
   },[]);
 
+   const saveEmployee = async (employee) => {
+    try{
+          if(employee._id){
+              await updateEmployee(employee);
+          }
+          else{
+              await addEmployee(employee);
+          }
+          loadEmployees();
+          setSelectedEmployee(null);
+      }
+      catch(error){
+          console.log(error);
+      }
+  };
+
+//Delete Employee
+
+   const removeEmployee = async(id) =>{
+    if(window.confirm("Delete this employee?")){
+      await deleteEmployee(id);
+      loadEmployees();
+    }
+   };
+
+   const filteredEmployees = employees.filter(employee =>
+    employee.FIRST_NAME
+      .toLowerCase()
+      .includes(searchText.toLowerCase())
+    ||
+    employee.LAST_NAME
+      .toLowerCase()
+      .includes(searchText.toLowerCase())
+    ||
+    employee.EMPLOYEE_ID
+      .toString()
+      .includes(searchText)
+   );
+
 
   return (
-    <div className='App'>
-      <Navbar/>
-      <SearchBar/>
-      <EmployeeForm/>
-      <EmployeeList/>
-      <EmployeeService/>
-    </div>
-  );
+  <div className="container">
+      <Navbar />
+      <h2 className="mt-4">
+          Employee Management System
+      </h2>
+
+      <EmployeeForm
+          selectedEmployee={selectedEmployee}
+          saveEmployee={saveEmployee}
+      />
+
+      <SearchBar
+          searchText={searchText}
+          setSearchText={setSearchText}
+      />
+
+      <EmployeeList
+          employees={filteredEmployees}
+          editEmployee={setSelectedEmployee}
+          deleteEmployee={removeEmployee}
+      />
+  </div>
+);
+  
 }
+
 
 export default App;

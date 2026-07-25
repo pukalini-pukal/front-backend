@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL = "http://localhost:5000/employee-api";
 
-export const getAttEmployees = async () =>{
+export const getAllEmployees = async () =>{
     return await axios.get(`${BASE_URL}/findall`);
     };
     export const addEmployee = async(employee) =>{
